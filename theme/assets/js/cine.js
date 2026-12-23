@@ -30,15 +30,15 @@
       'float a=clamp(intro*2.6-im.z*.028-im.w*.05,0.,1.);a=1.-pow(1.-a,4.);' +
       'if(im.x<.5){s.y*=a;c.y=mix(0.,c.y,a);}' +
       'else if(im.x<1.5){float d=distance(vec2(c.x,c.z),ptr);float r=exp(-d*d*.16)*pw;g=r;' +
-      'float w=.8+.2*sin(t*.9+c.x*.7+c.z*.9);s.y=s.y*w*a*m+r*1.7*m;c.y=s.y*.5;s.xz*=smoothstep(0.,.12,m);}' +
+      'float w=.66+.34*sin(t*1.5+c.x*.7+c.z*.9);s.y=s.y*w*a*m+r*1.7*m;c.y=s.y*.5;s.xz*=smoothstep(0.,.12,m);}' +
       'else if(im.x<2.5){s.x*=clamp((1.-m*2.)*a,0.,1.);}' +
       'else{s*=vec3(1.,smoothstep(.45,1.,m),smoothstep(.45,1.,m));}' +
       'vec3 w3=c+p*s;gl_Position=vp*vec4(w3,1.);vn=n;vm=im;vd=distance(w3,cam);vh=p.y+.5;vg=g;}';
     var fs = '#version 300 es\nprecision highp float;' +
-      'in vec3 vn;in vec4 vm;in float vd;in float vh;in float vg;uniform vec3 acc,fill,mut,gnd;uniform float m,fog0,fog1;out vec4 o;' +
+      'in vec3 vn;in vec4 vm;in float vd;in float vh;in float vg;uniform vec3 acc,fill,mut,gnd,hot;uniform float m,fog0,fog1,t;out vec4 o;' +
       'void main(){float l=.62+.38*max(dot(vn,normalize(vec3(.35,.8,.55))),0.)+.12*max(vn.z,0.);vec3 c;float a=1.;' +
-      'if(vm.x<.5){c=mix(mut*.62,acc,vm.y)*l*1.12;}' +
-      'else if(vm.x<1.5){c=mix(mix(gnd,fill,.16+vm.y*.62),acc,vg*.8)*l;c*=mix(.45,1.15,vh);}' +
+      'if(vm.x<.5){c=mix(mix(hot,mut,.35),acc,vm.y)*l*1.2;float s=mod(t*13.-vm.z,70.);c+=acc*.9*exp(-s*s*.09);}' +
+      'else if(vm.x<1.5){c=mix(mix(gnd,hot,.45+vm.y*.55),acc,clamp(vm.y*.72*vh+vg*.9,0.,1.))*l*1.25;c*=mix(.4,1.25,vh);}' +
       'else if(vm.x<2.5){c=mut;a=.95*(1.-smoothstep(0.,.45,m));}' +
       'else{c=acc;a=.3*smoothstep(.45,1.,m);}' +
       'float f=smoothstep(fog0,fog1,vd);a*=1.-f;a*=smoothstep(.6,3.,vd);if(a<.004)discard;o=vec4(c*a,a);}';
@@ -81,12 +81,12 @@
     var attr = function (n, size, stride, off, div) { var l = gl.getAttribLocation(pr, n); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, stride, off); gl.vertexAttribDivisor(l, div); };
     var vao = function (list) { var v = gl.createVertexArray(); gl.bindVertexArray(v); buf(cube); attr('p', 3, 24, 0, 0); attr('n', 3, 24, 12, 0); buf(list); attr('ip', 3, 40, 0, 1); attr('is', 3, 40, 12, 1); attr('im', 4, 40, 24, 1); return { v: v, n: list.length / 10 }; };
     var A = vao(solid), B = vao(glass), U = {};
-    ['vp', 'm', 'intro', 't', 'cam', 'ptr', 'pw', 'acc', 'fill', 'mut', 'gnd', 'fog0', 'fog1'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
+    ['vp', 'm', 'intro', 't', 'cam', 'ptr', 'pw', 'acc', 'fill', 'mut', 'gnd', 'hot', 'fog0', 'fog1'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
     gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0);
 
     /* colours follow the palette chosen in Customize */
     var px = doc.createElement('canvas').getContext('2d', { willReadFrequently: true }), probe = doc.createElement('i'); body.appendChild(probe);
-    [['acc', '--accent'], ['fill', '--fill'], ['mut', '--fg2'], ['gnd', '--ground']].forEach(function (q) {
+    [['acc', '--accent'], ['fill', '--fill'], ['mut', '--fg2'], ['gnd', '--ground'], ['hot', '--hot']].forEach(function (q) {
       probe.style.color = 'var(' + q[1] + ')'; px.fillStyle = getComputedStyle(probe).color; px.fillRect(0, 0, 1, 1);
       var d = px.getImageData(0, 0, 1, 1).data; gl.uniform3f(U[q[0]], d[0] / 255, d[1] / 255, d[2] / 255);
     });
