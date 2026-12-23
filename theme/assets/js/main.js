@@ -144,17 +144,75 @@
     });
   });
 
-  /* drag rail */
+  /* silent clips play only while they are on screen */
+  if (!still && $('video[data-loop]')) {
+    var vio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var p = e.target.play(); if (p) p.catch(function () {}); } else e.target.pause(); }); }, { threshold: 0.1 });
+    $$('video[data-loop]').forEach(function (v) { v.muted = true; vio.observe(v); });
+  }
+
+  /* jump cards go to their course, stacked or sideways */
+  $$('[data-jump]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var sec = $('#courses'), c = $$('.course', sec), n = +a.dataset.jump; if (!c[n]) return;
+      e.preventDefault(); e.stopPropagation();
+      var y;
+      if (sec.classList.contains('lane')) y = sec.getBoundingClientRect().top + scrollY + (c[n].offsetLeft - c[0].offsetLeft) * 1.15;
+      else {
+        var st = c[0].parentNode, gap = parseFloat(getComputedStyle(st).rowGap) || 0;
+        y = st.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(c[n]).top) || 104);
+        for (var i = 0; i < n; i++) y += c[i].offsetHeight + gap;
+      }
+      if (lenis) lenis.scrollTo(y); else scrollTo({ top: y, behavior: still ? 'auto' : 'smooth' });
+    });
+  });
+
+  /* rails */
+  var lanes = [];
   $$('[data-rail]').forEach(function (r) {
     var el = $('.rail-in', r), bar = $('.rail-bar i', r), down = false, moved = 0, sx = 0, sl = 0;
-    var paint = function () { var m = el.scrollWidth - el.clientWidth; bar.parentNode.style.visibility = m > 4 ? '' : 'hidden'; bar.style.transform = 'translateX(' + (m > 0 ? el.scrollLeft / m * 354 : 0) + '%)'; };
+    var nav = doc.createElement('div'), arrow = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    nav.className = 'rail-nav'; nav.innerHTML = '<button type="button" aria-label="Previous">' + arrow + '</button><button type="button" aria-label="Next">' + arrow + '</button>';
+    r.appendChild(nav);
+    $$('button', nav).forEach(function (b, i) { b.addEventListener('click', function () { el.scrollBy({ left: (i ? 1 : -1) * el.clientWidth * 0.6, behavior: still ? 'auto' : 'smooth' }); }); });
+    if (r.hasAttribute('data-lane')) lanes.push({ sec: r.closest('.section'), el: el, d: 0 });
+    var paint = function () { var m = el.scrollWidth - el.clientWidth; bar.parentNode.style.visibility = m > 4 ? '' : 'hidden'; bar.style.transform = 'translateX(' + (m > 0 ? el.scrollLeft / m * 354 : 0) + '%)'; nav.hidden = m <= 4; nav.style.display = m > 4 ? '' : 'none'; nav.firstChild.disabled = el.scrollLeft < 4; nav.lastChild.disabled = el.scrollLeft > m - 4; };
     el.addEventListener('scroll', paint, { passive: true }); addEventListener('resize', paint); paint();
-    el.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; moved = 0; sx = e.clientX; sl = el.scrollLeft; });
+    el.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || r.closest('.pinned')) return; down = true; moved = 0; sx = e.clientX; sl = el.scrollLeft; });
     addEventListener('pointermove', function (e) { if (!down) return; moved = Math.max(moved, Math.abs(e.clientX - sx)); if (moved > 5) el.classList.add('drag'); el.scrollLeft = sl - (e.clientX - sx); });
     addEventListener('pointerup', function () { down = false; setTimeout(function () { el.classList.remove('drag'); }, 0); });
     el.addEventListener('click', function (e) { if (moved > 5) { e.preventDefault(); e.stopPropagation(); } moved = 0; }, true);
     el.addEventListener('dragstart', function (e) { e.preventDefault(); });
   });
+
+  /* the article rail holds the screen and moves sideways while the page scrolls */
+  function lay() {
+    lanes.forEach(function (l) {
+      l.sec.classList.remove('pinned'); l.sec.style.height = '';
+      l.d = !still && matchMedia('(min-width:1061px) and (min-height:700px)').matches ? l.el.scrollWidth - l.el.clientWidth : 0;
+      if (l.d < 300) { l.d = 0; return; }
+      l.sec.classList.add('pinned'); l.d = l.el.scrollWidth - l.el.clientWidth; l.sec.style.height = innerHeight + l.d + 'px';
+    });
+    var f = $('.ftr'); body.classList.toggle('under', !!f && !still && innerWidth > 1060 && f.offsetHeight <= innerHeight);
+    dirty = true;
+  }
+  lanes.forEach(function (l) {
+    l.el.addEventListener('focusin', function (e) {
+      var c = e.target.closest('.post'); if (!l.d || !c || !e.target.matches(':focus-visible')) return;
+      scrollTo(0, l.sec.getBoundingClientRect().top + scrollY + clamp(c.offsetLeft - l.el.firstElementChild.offsetLeft, 0, l.d));
+    });
+  });
+
+  /* round label that follows the pointer over videos and articles */
+  var cur = null, cx = 0, cy = 0, px = 0, py = 0;
+  if (!still && matchMedia('(hover:hover) and (pointer:fine)').matches && $('[data-cursor]')) {
+    cur = doc.createElement('div'); cur.className = 'ptr'; cur.setAttribute('aria-hidden', 'true'); cur.appendChild(doc.createElement('span')); body.appendChild(cur);
+    doc.addEventListener('pointermove', function (e) {
+      px = e.clientX; py = e.clientY;
+      var c = e.target.closest && e.target.closest('[data-cursor] .vcard:not(.sample),[data-cursor] .post a');
+      if (c) { if (!cur.classList.contains('on')) { cx = px; cy = py; } cur.firstChild.textContent = c.closest('[data-cursor]').dataset.cursor; }
+      cur.classList.toggle('on', !!c); root.classList.toggle('has-cur', !!c);
+    });
+  }
 
   /* video window */
   var vid = $('#vid');
@@ -206,8 +264,10 @@
       s.t.textContent = $('h3', s.li[best]).textContent;
       s.box.style.setProperty('--s', (best + 1) / s.li.length);
     });
-    if (!wide.matches || still) return;
-    if (!cfg.cine) stacks.forEach(function (c) {
+    if (still) return;
+    lanes.forEach(function (l) { if (l.d) l.el.scrollLeft = clamp(-l.sec.getBoundingClientRect().top, 0, l.d); });
+    zoomed(vh);
+    if (wide.matches && !cfg.cine) stacks.forEach(function (c) {
       c.forEach(function (el, i) {
         var nx = c[i + 1];
         if (!nx) return;
@@ -215,24 +275,25 @@
         el.style.transform = 'scale(' + (1 - p * 0.045) + ')'; el.style.setProperty('--sh', p * 0.55);
       });
     });
-    if (zoom) {
-      var r = zoom.getBoundingClientRect();
-      if (r.top < vh && r.bottom > 0) {
-        var p = clamp(-r.top / (r.height - vh), 0, 1), a = clamp((p + 0.12) / 0.5, 0, 1), b = clamp((p - 0.4) / 0.38, 0, 1);
-        a = 1 - Math.pow(1 - a, 2);
-        zoom.style.setProperty('--cy', 14 * (1 - a) + '%'); zoom.style.setProperty('--cx', 18 * (1 - a) + '%'); zoom.style.setProperty('--cr', 26 * (1 - a) + 'px');
-        zoom.style.setProperty('--sc', 1.15 - a * 0.15); zoom.style.setProperty('--p2', b); zoom.style.setProperty('--dim', 0.25 + b * 0.5);
-      }
-    }
   }
-  if (still && zoom) { zoom.style.height = 'auto'; zoom.style.setProperty('--p2', 1); zoom.style.setProperty('--dim', 0.75); }
+  function zoomed(vh) {
+    if (!zoom) return;
+    var r = zoom.getBoundingClientRect(); if (r.top > vh || r.bottom < 0) return;
+    var big = wide.matches, y = -r.top / vh, a = clamp((y + 0.35) / 1.05, 0, 1), b = clamp((y - 0.55) / 0.75, 0, 1), c = clamp((y - (big ? 1.12 : 0.68)) / (big ? 0.3 : 0.22), 0, 1);
+    a = 1 - Math.pow(1 - a, 2);
+    var st = zoom.style;
+    st.setProperty('--cy', (big ? 16 : 12) * (1 - a) + '%'); st.setProperty('--cx', (big ? 24 : 8) * (1 - a) + '%'); st.setProperty('--cr', 28 * (1 - a) + 'px');
+    st.setProperty('--sc', 1.25 - a * 0.25); st.setProperty('--p2', b); st.setProperty('--p3', c); st.setProperty('--dim', b * 0.92);
+  }
   var dirty = true, lastT = 0;
+  lay(); addEventListener('resize', lay); addEventListener('load', lay); if (doc.fonts) doc.fonts.ready.then(lay);
   addEventListener('scroll', function () { dirty = true; }, { passive: true });
   addEventListener('resize', function () { dirty = true; tapes.forEach(function (t) { t.w = t.in.scrollWidth / 4; }); });
   (function tick(t) {
     if (lenis) lenis.raf(t || 0);
     var dt = Math.min(50, (t || 0) - lastT); lastT = t || 0;
     if (dirty) { dirty = false; onScroll(); }
+    if (cur) { cx += (px - cx) * 0.18; cy += (py - cy) * 0.18; cur.style.translate = cx.toFixed(1) + 'px ' + cy.toFixed(1) + 'px'; }
     vel += ((scrollY - lastY) - vel) * 0.1; lastY = scrollY;
     if (!still) tapes.forEach(function (b) {
       if (!b.on || !b.w) return;
