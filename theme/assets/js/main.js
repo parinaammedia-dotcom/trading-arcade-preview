@@ -8,6 +8,24 @@
   var cfg = window.TA || {};
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
 
+  /* live market strip: loads after the page, and the daily rates stay if it is blocked */
+  var strip = $('.mkt[data-live] .mkt-w');
+  if (strip && cfg.tick && cfg.tick.length) {
+    var market = function () {
+      var w = doc.createElement('div'), s = doc.createElement('script'), done = false;
+      w.className = 'mkt-tv tradingview-widget-container'; w.innerHTML = '<div class="tradingview-widget-container__widget"></div>';
+      s.async = true; s.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
+      s.text = JSON.stringify({ symbols: cfg.tick, showSymbolLogo: false, isTransparent: true, displayMode: 'regular', colorTheme: 'dark', locale: 'en' });
+      new MutationObserver(function (m, ob) {
+        var f = $('iframe', w); if (!f) return; ob.disconnect(); f.title = 'Live market prices'; f.tabIndex = -1;
+        f.addEventListener('load', function () { setTimeout(function () { done = true; strip.classList.add('tv'); }, 1200); });
+      }).observe(w, { childList: true, subtree: true });
+      w.appendChild(s); strip.appendChild(w);
+      setTimeout(function () { if (!done) { w.remove(); if (!$('.mkt-own', strip)) { body.classList.remove('has-tick'); strip.parentNode.remove(); } else $('.mkt-by').remove(); } }, 15000);
+    };
+    if (doc.readyState === 'complete') setTimeout(market, 300); else addEventListener('load', function () { setTimeout(market, 300); });
+  }
+
   /* smooth scrolling */
   var lenis = null;
   if (cfg.smooth && !still && window.Lenis && matchMedia('(pointer:fine)').matches) {
@@ -140,7 +158,7 @@
 
   /* drifting light and rising candles behind the big sections; they follow the palette and avoid the pointer */
   $$('.hero,.phero,.lp,.final').forEach(function (s) { var a = doc.createElement('i'); a.className = 'aur'; a.setAttribute('aria-hidden', 'true'); s.insertBefore(a, s.firstChild); });
-  var tint = function (v) { var i = doc.createElement('i'); i.style.color = 'var(' + v + ')'; body.appendChild(i); var c = getComputedStyle(i).color; i.remove(); return c; };
+  var tint = function (v, at) { var i = doc.createElement('i'); i.style.color = 'var(' + v + ')'; (at || body).appendChild(i); var c = getComputedStyle(i).color; i.remove(); return c; };
   function field(host, n, cols) {
     var cv = doc.createElement('canvas'), g = cv.getContext('2d'), W, H, on = false, mx = -999, my = -999, last = 0, k = innerWidth < 861 ? 0.5 : 1, bits = [];
     cv.className = 'sky'; cv.setAttribute('aria-hidden', 'true'); host.appendChild(cv);
@@ -166,10 +184,10 @@
     new IntersectionObserver(function (e) { var was = on; on = e[0].isIntersecting; if (on && !was) { last = performance.now(); requestAnimationFrame(draw); } }).observe(host);
   }
   if (!still) {
-    var ac = tint('--accent'), hot = tint('--hot'), fil = tint('--fill');
-    $$('.final').forEach(function (s) { field(s, 64, [ac, hot, fil, hot]); });
-    $$('.phero,.lp').forEach(function (s) { field(s, 26, [hot, fil, hot]); });
-    if (!cfg.cine) $$('.hero:not(.has-media)').forEach(function (s) { field(s, 30, [hot, hot, fil]); });
+    var paint = function (s, n, list) { field(s, n, list.map(function (v) { return tint(v, s); })); };
+    $$('.final').forEach(function (s) { paint(s, 64, body.classList.contains('pop') ? ['--fill', '--hot', '--fill', '--hot', '--fill', '--key'] : ['--accent', '--hot', '--fill', '--hot']); });
+    $$('.phero,.lp').forEach(function (s) { paint(s, 26, ['--hot', '--fill', '--hot']); });
+    if (!cfg.cine) $$('.hero:not(.has-media)').forEach(function (s) { paint(s, 30, ['--hot', '--hot', '--fill']); });
     $$('.flood-bg').forEach(function (s) { field(s, 34, ['rgba(255,255,255,.35)', 'rgba(255,255,255,.55)', 'rgba(0,0,30,.32)']); });
   }
 
