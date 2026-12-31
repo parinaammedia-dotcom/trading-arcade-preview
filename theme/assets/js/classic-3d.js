@@ -100,6 +100,14 @@
     });
     body.classList.add('gl');
 
+    /* the line about the founder a second time, for low screens (classic-3d.css shows one of the two) */
+    var led = $('.hv .led'), foot = $('.hero-foot');
+    if (led && foot) { led = led.cloneNode(true); led.classList.add('led-f'); foot.insertBefore(led, foot.lastElementChild); }
+
+    /* the calm ground lies exactly behind the two paragraphs */
+    var copy = $('.hero-copy'), sub = $('.hero-sub'), txt = $('.hero-text');
+    if (copy && sub && txt) new ResizeObserver(function () { copy.style.setProperty('--calm-t', sub.offsetTop + 'px'); copy.style.setProperty('--calm-h', txt.offsetTop + txt.offsetHeight - sub.offsetTop + 'px'); }).observe(copy);
+
     var W = 1, H = 1, dpr = 1;
     function size() { var b = chart.getBoundingClientRect(); W = Math.max(1, chart.clientWidth || b.width); H = Math.max(1, cv.clientHeight); dpr = Math.min(devicePixelRatio || 1, small.matches ? 1.5 : 1.75); cv.width = W * dpr; cv.height = H * dpr; gl.viewport(0, 0, cv.width, cv.height); }
     new ResizeObserver(size).observe(cv); size();
@@ -124,7 +132,7 @@
       if (!seen) return;
       if (!t0) t0 = now;
       var time = (now - t0) / 1000, k = 1 - Math.pow(0.001, dt / 1000);
-      var box = pin.getBoundingClientRect(), room = pin.offsetHeight - innerHeight, s = !small.matches && room > 40 ? clamp(-box.top / room, 0, 1) : 0;
+      var box = pin.getBoundingClientRect(), room = pin.offsetHeight - innerHeight, s = !small.matches && room > innerHeight * 0.4 ? clamp(-box.top / room, 0, 1) : 0;
       dive += (s - dive) * (1 - Math.pow(0.00001, dt / 1000));
       var want = chart.dataset.v === 'inst' ? 1 : 0; if (dive > 0.04) want = Math.max(want, ease(dive / 0.3));
       m += (want - m) * (1 - Math.pow(0.06, dt / 1000));
