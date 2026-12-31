@@ -1,0 +1,72 @@
+/* Look "Dark: black, white and blue". Loads after classic-white.css: the same design, turned to black.
+   Words are white. What is black in the white look is white here, and the blue is a little lighter where it has to stand out from black. */
+:root{color-scheme:dark;--blue:var(--deep);--shade:#000;--g-up:#4a78f5;--g-dn:#e6ecff;--g-acc:#9dbaff;--g-key:#fff;--g-low:.42;--sky-a:#2b4da8;--sky-b:#1c2f68}
+.mkt,.intro,.curtain,.zoom,.final,.ftr:not(.ftr-lp),.course:nth-child(2),.news-g .news-top,.phones figure,.vcard,.ws{--accent:inherit;--fill:inherit;--hot:inherit;--btn:inherit;--key:inherit}
+
+/* buttons: blue for the demo, white for the rest */
+.btn-accent{background:#fff;color:#07090d}.btn-accent:hover{background:#dbe5ff}
+.btn-glass{background:var(--panel2);border-color:#5d6f9c}
+.btn-line,:is(.zoom,.final,.ftr) .btn-line{background:var(--panel);border-color:#7c8cba;color:#fff}
+.btn-glass:hover,.btn-line:hover{background:var(--panel2);border-color:#fff}
+.bit{background:#fff}.bit:nth-of-type(3n){background:var(--btn)}
+.progress i,.intro i{background:var(--btn)}
+
+/* header and strip */
+.mkt{border-bottom:1px solid var(--line)}
+.bar{background:#0a0e18eb;border-color:#ffffff29;box-shadow:0 18px 40px -26px #000}
+.sub-menu{background:var(--panel)}
+.pill{background:var(--panel)}
+
+/* openings */
+.aur::before{background:radial-gradient(closest-side,#1d46c9b8,transparent)}
+.aur::after{background:radial-gradient(closest-side,#16318f99,transparent)}
+.hv-bg{box-shadow:12px 14px 0 #e6ecff}
+.chart .dn rect{fill:var(--g-dn);stroke:var(--g-dn)}.chart .dn path{stroke:var(--g-dn)}
+.chart .last rect{fill:#fff;stroke:none}.chart .comet,.motif .cm{stroke:#fff}
+.chart .zone{fill:color-mix(in srgb,var(--btn) 28%,transparent);stroke:var(--accent)}
+.views{background:var(--panel)}.views i{background:var(--btn)}
+.c3d-t span{background:#0a0e18e6;border-color:#5d6f9c;color:#fff}
+.gl .hero-line{text-shadow:0 0 40px var(--ground),0 0 16px var(--ground)}
+
+/* cards */
+.fact:nth-child(n){background-color:var(--panel);color:var(--fg);box-shadow:none}
+.fact:nth-child(3){background-color:var(--blue)}
+.tape-b{background:#fff;color:#07090d}.tape-b .out{color:#07090d99}.tape-b .i{color:var(--btn)}
+.plate{background:radial-gradient(90% 70% at 50% 100%,var(--blue),transparent),var(--panel2)}
+.seal{background:#fff}.seal text,.seal .mark-a{fill:#07090d}
+.course,.lane .course:nth-child(n){box-shadow:0 -24px 50px -34px #000}
+.course:nth-child(1){background:linear-gradient(115deg,var(--panel) 35%,#1e2f66)}
+.course:nth-child(2){background:linear-gradient(115deg,#0b1433 30%,#1c3a9c);border-color:var(--line2)}
+.art-m.cut,.course:nth-child(3) .art-m.cut{background:linear-gradient(200deg,#b3c8ff,#4f79ee)}
+.cmp .now{background:color-mix(in srgb,var(--btn) 26%,transparent)}
+.mentor{background:var(--panel)}.mentor.on{background:linear-gradient(120deg,var(--panel) 55%,#1c2c5e)}
+.mentor-p{background:linear-gradient(200deg,#b3c8ff,#4f79ee)}
+.mentor-l{background:#07090d}
+.vens li:has(img){background:#fff;color:#07090d}
+.post-a,.post:nth-child(3n+3) .post-a{background:linear-gradient(150deg,var(--panel2),var(--ground2));border-color:var(--line2)}
+.post:nth-child(3n+2) .post-a{background:linear-gradient(150deg,#1d3a94,var(--panel))}
+.post a:hover .post-a,.vcard:hover,.branch:hover{border-color:var(--accent);box-shadow:none}
+.how{background:linear-gradient(120deg,var(--panel),#1b2a5a);border:1px solid var(--line2)}
+.areas li{background:var(--panel)}
+.ws{border-color:var(--line2)}
+
+/* words that wait for their turn stay readable on black */
+.steps-r li{opacity:.62}.steps-r li.on{opacity:1}
+.lw{opacity:.5}
+
+/* news, questions, forms */
+.news-g .news-top{border-color:var(--line2)}
+.news-all .news-i{background:var(--panel)}
+.faq summary:hover i,.faq [open] summary i{background:#fff}.faq :is(summary:hover,[open] summary) i::before,.faq :is(summary:hover,[open] summary) i::after{background:#07090d}
+.form-card,.lp .form-card{background:var(--panel)}
+.field input,.field select{background:var(--ground);border-color:#65769f;color:#fff}
+.field.bad :is(input,select){border-color:#ff8f86}.err{color:#ffa59d}
+.form-err{background:#3a1413;border-color:#8c3a35;color:#ffd5d1}
+
+/* end of the page */
+.wa span,.ptr{background:#fff;color:#07090d;border-color:#fff}
+
+@media (max-width:860px){.bar{background:#0a0e18}}
+@media (max-width:1060px){.sub-menu{background:none}}
+/* the small pillar numbers stay readable while their row is still dimmed */
+.steps-r li:not(.on)>span{color:#fff}

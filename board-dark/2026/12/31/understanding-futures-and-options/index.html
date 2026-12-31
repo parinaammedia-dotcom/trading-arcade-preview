@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en-US">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Understanding Futures &#038; Options: What Every Beginner Should Know &#8211; Trading Arcade</title>
+
+<script>document.documentElement.classList.add('js')</script>
+<script>try{if(sessionStorage.getItem('ta_intro'))document.documentElement.classList.add('no-intro');sessionStorage.setItem('ta_intro','1')}catch(e){}</script>
+<link rel="preload" href="../../../../../theme/assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../theme/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#000000">
+
+
+
+
+
+
+<meta name="description" content="Futures and options are contracts, not shortcuts. Learn what they are, who uses them and why most individual traders lose money in them.">
+
+
+
+
+
+
+
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="wp-block-heading-inline-css">
+h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-background,h3:where(.wp-block-heading).has-background,h4:where(.wp-block-heading).has-background,h5:where(.wp-block-heading).has-background,h6:where(.wp-block-heading).has-background{padding:var(--wp--style--block-background-padding,1.25em 2.375em)}h1.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h1.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h2.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h2.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h3.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h3.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h4.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h4.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h5.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h5.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h6.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]){rotate:180deg}
+/*# sourceURL=../../../../wp-includes/blocks/heading/style.min.css */
+</style>
+<style id="wp-block-list-inline-css">
+ol,ul{box-sizing:border-box}:root :where(.wp-block-list.has-background){padding:var(--wp--style--block-background-padding,1.25em 2.375em)}
+/*# sourceURL=../../../../wp-includes/blocks/list/style.min.css */
+</style>
+<style id="wp-block-paragraph-inline-css">
+.is-small-text{font-size:.875em}.is-regular-text{font-size:1em}.is-large-text{font-size:2.25em}.is-larger-text{font-size:3em}.has-drop-cap:not(:focus):first-letter{float:left;font-size:8.4em;font-style:normal;font-weight:100;line-height:.68;margin:.05em .1em 0 0;text-transform:uppercase}body.rtl .has-drop-cap:not(:focus):first-letter{float:none;margin-left:.1em}p.has-drop-cap.has-background{overflow:hidden}:root :where(p.has-background){padding:var(--wp--style--block-background-padding,1.25em 2.375em)}:where(p.has-text-color:not(.has-link-color)) a{color:inherit}p.has-text-align-left[style*="writing-mode:vertical-lr"],p.has-text-align-right[style*="writing-mode:vertical-rl"]{rotate:180deg}
+/*# sourceURL=../../../../wp-includes/blocks/paragraph/style.min.css */
+</style>
+
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='ta-main-css' href='../../../../../theme/assets/css/main.css?ver=1.5.0.1798694373' media='all' />
+<style id="ta-main-inline-css">
+:root{color-scheme:dark;--ground:#000000;--soft:#131519;--line:#2c3038;--ink:#ffffff;--text:#d0d4dc;--mute:#9aa1ad;--blue:#1d46c9;--blue-t:color-mix(in srgb,#1d46c9 18%,#86a6ff);--pen:color-mix(in srgb,#1d46c9 40%,#6f96ff);--pen2:#f2f3f5;--board:#15181d;--rail:#8b929c;--rail2:#5d636d;--cap:#24272d;--red:#ff8f86;}
+/*# sourceURL=ta-main-inline-css */
+</style>
+
+
+
+
+</head>
+<body class="wp-singular post-template-default single single-post postid-37 single-format-standard wp-embed-responsive wp-theme-tradingarcade fx-intro look-dark has-tick">
+<a class="skip" href="#main">Skip to content</a>
+<div class="intro" aria-hidden="true"><b></b><b></b><b></b><div><svg class="mark" viewBox="20 90 398 216" aria-hidden="true"><g class="mark-t"><path d="M22 94H247L222 137H46Z"/><path d="M103 163H149V302L103 236Z"/></g><path class="mark-a" d="M154 304 285 92 370 229H317L285 176 208 304Z"/><path class="mark-a" d="M289 262H390L416 304H316Z"/></svg><span class="logo-t"><b>Trading</b> <span>Arcade</span></span></div><i></i></div><header class="hdr" id="hdr"><div class="mkt" data-live><b class="mkt-l">Markets</b><div class="mkt-w"><div class="mkt-own"><div><span><b>USD/INR</b>93.68<i class="up">▲ 0.11%</i></span><span><b>EUR/INR</b>99.27<i class="down">▼ 0.50%</i></span><span><b>GBP/INR</b>118.96<i class="down">▼ 0.54%</i></span><span><b>EUR/USD</b>1.0597<i class="down">▼ 0.61%</i></span><span><b>GBP/USD</b>1.2699<i class="down">▼ 0.65%</i></span><span><b>USD/JPY</b>162.53<i class="down">▼ 0.16%</i></span><span class="src">ECB reference rates, 30 Dec</span></div><div aria-hidden="true"><span><b>USD/INR</b>93.68<i class="up">▲ 0.11%</i></span><span><b>EUR/INR</b>99.27<i class="down">▼ 0.50%</i></span><span><b>GBP/INR</b>118.96<i class="down">▼ 0.54%</i></span><span><b>EUR/USD</b>1.0597<i class="down">▼ 0.61%</i></span><span><b>GBP/USD</b>1.2699<i class="down">▼ 0.65%</i></span><span><b>USD/JPY</b>162.53<i class="down">▼ 0.16%</i></span><span class="src">ECB reference rates, 30 Dec</span></div><div aria-hidden="true"><span><b>USD/INR</b>93.68<i class="up">▲ 0.11%</i></span><span><b>EUR/INR</b>99.27<i class="down">▼ 0.50%</i></span><span><b>GBP/INR</b>118.96<i class="down">▼ 0.54%</i></span><span><b>EUR/USD</b>1.0597<i class="down">▼ 0.61%</i></span><span><b>GBP/USD</b>1.2699<i class="down">▼ 0.65%</i></span><span><b>USD/JPY</b>162.53<i class="down">▼ 0.16%</i></span><span class="src">ECB reference rates, 30 Dec</span></div></div></div><a class="mkt-by" href="https://www.tradingview.com/" target="_blank" rel="noopener nofollow">Data by TradingView</a></div><div class="bar">
+	<a class="logo" href="../../../../" aria-label="Trading Arcade home"><svg class="mark" viewBox="20 90 398 216" aria-hidden="true"><g class="mark-t"><path d="M22 94H247L222 137H46Z"/><path d="M103 163H149V302L103 236Z"/></g><path class="mark-a" d="M154 304 285 92 370 229H317L285 176 208 304Z"/><path class="mark-a" d="M289 262H390L416 304H316Z"/></svg><span class="logo-t"><b>Trading</b> <span>Arcade</span></span></a>
+	<nav class="nav" id="nav" aria-label="Main">
+		<ul id="menu-trading-arcade-menu" class="menu"><li id="menu-item-41" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-41"><a href="../../../../">Home</a></li>
+<li id="menu-item-42" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-42"><a href="../../../../about-us/">About Us</a></li>
+<li id="menu-item-43" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-has-children menu-item-43"><a href="../../../../#academy">Academy</a>
+<ul class="sub-menu">
+	<li id="menu-item-44" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-44"><a href="../../../../indian-stock-market-course/">Indian Stock Market</a></li>
+	<li id="menu-item-45" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-45"><a href="../../../../forex-trading-course/">Forex Trading</a></li>
+	<li id="menu-item-46" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-46"><a href="../../../../combined-trading-course/">Combined Trading Course</a></li>
+	<li id="menu-item-47" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-47"><a href="../../../../#classroom">Classroom Batches</a></li>
+	<li id="menu-item-48" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-48"><a href="../../../../#workshop">Workshop</a></li>
+</ul>
+</li>
+<li id="menu-item-49" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-49"><a href="../../../../our-mentors/">Our Mentors</a></li>
+<li id="menu-item-50" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-50"><a href="../../../../student-reviews/">Student Reviews</a></li>
+<li id="menu-item-51" class="menu-item menu-item-type-post_type menu-item-object-page current_page_parent menu-item-has-children menu-item-51"><a href="../../../../knowledge-hub/">Blog</a>
+<ul class="sub-menu">
+	<li id="menu-item-52" class="menu-item menu-item-type-post_type menu-item-object-page current_page_parent menu-item-52"><a href="../../../../knowledge-hub/">Articles</a></li>
+	<li id="menu-item-53" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-53"><a href="../../../../market-news/">Market News</a></li>
+</ul>
+</li>
+<li id="menu-item-54" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-54"><a href="../../../../contact-us/">Contact Us</a></li>
+</ul>		<div class="nav-cta">
+			<a class="btn btn-line" href="../../../../student-login/"><span>Student Login</span></a><a class="btn btn-accent" href="../../../../contact-us/#demo"><span>Book a free demo</span></a>		</div>
+	</nav>
+	<div class="bar-cta">
+		<a class="login" href="../../../../student-login/">Student Login</a>
+		<a class="btn btn-accent btn-sm" href="../../../../contact-us/#demo"><span>Book a free demo</span></a>	</div>
+	<button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
+</div></header>
+<main id="main">
+<article class="art-page">
+	<header class="shell art-h">
+		<a class="back" href="../../../../knowledge-hub/"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>All articles</a>
+		<h1 class="title">Understanding Futures &#038; Options: What Every Beginner Should Know</h1>
+		<p class="meta"><a href="../../../../category/indian-stock-market/"><b>Indian Stock Market</b></a><span>By Trading Arcade Team</span><time datetime="2026-12-31T04:49:12+05:30">December 31, 2026</time><span>4 min read</span></p>
+	</header>
+	<div class="shell art-cover"><svg class="sk" viewBox="0 0 640 360" aria-hidden="true"><path class="k t" d="M52 214C230 211 418 212 590 210"/><path class="k t" d="M320 40C319 135 323 236 322 328"/><path class="b" d="M60 262C146 263 238 261 322 260C403 197 489 129 566 66"/><path class="k" d="M62 66C148 131 235 203 318 266C408 270 503 267 590 270"/><text x="500" y="78" class="b" style="font-size:38px" text-anchor="end">call</text><text x="142" y="78" class="k" style="font-size:38px">put</text></svg></div>
+	<div class="shell art-b">
+		<aside class="share" aria-label="Share this article"><span>Share</span>
+			<a href="https://wa.me/?text=Understanding%20Futures%20%26%20Options%3A%20What%20Every%20Beginner%20Should%20Know%20https%3A%2F%2Fexample.com%2F2026%2F12%2F31%2Funderstanding-futures-and-options%2F" target="_blank" rel="noopener" aria-label="Share on WhatsApp"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.500a9.400 9.400 0 0 0-8.100 14.200L2.600 21.400l4.800-1.300A9.400 9.400 0 1 0 12 2.500Zm0 1.700a7.700 7.700 0 1 1-3.900 14.300l-.3-.2-2.800.8.800-2.700-.2-.3A7.700 7.700 0 0 1 12 4.200ZM8.600 7.300c-.2 0-.5.100-.7.300-.3.300-1 .9-1 2.200s1 2.600 1.100 2.800c.1.200 1.900 3 4.700 4.100 2.300.9 2.800.700 3.300.7.500-.1 1.600-.7 1.800-1.300.2-.6.2-1.200.2-1.300-.1-.1-.3-.2-.500-.300l-1.800-.9c-.3-.1-.5-.1-.6.100l-.8 1c-.2.200-.3.200-.6.100-.3-.1-1.100-.4-2.200-1.300-.8-.7-1.300-1.600-1.500-1.900-.2-.3 0-.4.100-.500l.400-.500.3-.500v-.5l-.9-2c-.2-.5-.4-.4-.6-.4z"/></svg></a>
+			<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fexample.com%2F2026%2F12%2F31%2Funderstanding-futures-and-options%2F" target="_blank" rel="noopener" aria-label="Share on Facebook"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.500 21v-7.500h2.600l.5-3h-3.100V8.600c0-.9.4-1.600 1.700-1.600h1.500V4.300A18 18 0 0 0 14.500 4c-2.400 0-4 1.500-4 4.100v2.400H7.800v3h2.700V21z"/></svg></a>
+			<a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fexample.com%2F2026%2F12%2F31%2Funderstanding-futures-and-options%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h3.500v11H4zM5.700 3.500a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM9.500 9h3.300v1.500c.5-.9 1.700-1.800 3.400-1.800 3.200 0 4.300 1.900 4.300 5V20H17v-5.500c0-1.500-.3-2.900-2-2.900s-2 1.400-2 2.800V20H9.500z"/></svg></a>
+			<a href="https://t.me/share/url?url=https%3A%2F%2Fexample.com%2F2026%2F12%2F31%2Funderstanding-futures-and-options%2F&text=Understanding%20Futures%20%26%20Options%3A%20What%20Every%20Beginner%20Should%20Know" target="_blank" rel="noopener" aria-label="Share on Telegram"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.500 4.300 18.400 19c-.2 1-.9 1.300-1.700.8l-4.700-3.500-2.300 2.200c-.3.300-.5.500-1 .5l.4-4.900 8.800-8c.4-.3-.1-.5-.6-.2L6.500 12.800l-4.600-1.500c-1-.3-1-1 .2-1.500l18-7c.8-.3 1.600.2 1.400 1.500Z"/></svg></a>
+			<button type="button" data-copy="Preview link" aria-label="Copy link"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/></svg></button>
+		</aside>
+		<div class="article">
+<p class="wp-block-paragraph">Futures and Options, usually called F&amp;O, attract many new traders because a small amount of money can control a large position. That same feature is what makes them dangerous. This article explains what these contracts are and why you should understand them fully before you consider using them.</p>
+
+
+
+<h2 class="wp-block-heading">What is a derivative?</h2>
+
+
+
+<p class="wp-block-paragraph">Futures and options are <strong>derivatives</strong>. Their value comes from something else, called the underlying. In the Indian equity market, the underlying may be an index such as the Nifty 50 or the shares of an eligible company.</p>
+
+
+
+<p class="wp-block-paragraph">When you trade a derivative, you are trading a contract about the price of the underlying, not the underlying itself.</p>
+
+
+
+<h2 class="wp-block-heading">Futures</h2>
+
+
+
+<p class="wp-block-paragraph">A futures contract is an agreement to buy or sell the underlying at an agreed price on a future date. Both sides have an obligation.</p>
+
+
+
+<p class="wp-block-paragraph">You do not pay the full value of the contract at the start. You deposit <strong>margin</strong>. Each day, gains and losses are settled in cash, a process called mark to market. If your balance falls below the required level, your broker will ask for more money and may close the position.</p>
+
+
+
+<p class="wp-block-paragraph">Suppose one lot of a contract is worth ₹5,00,000 and the margin is ₹75,000. If the underlying falls 5%, a buyer of that lot loses ₹25,000. That is 5% of the contract but one third of the margin. The loss can also grow beyond the margin you deposited.</p>
+
+
+
+<p class="wp-block-paragraph">These figures are for illustration. Lot sizes and margins are set by the exchanges and change over time.</p>
+
+
+
+<h2 class="wp-block-heading">Options</h2>
+
+
+
+<p class="wp-block-paragraph">An option gives its buyer a right without an obligation.</p>
+
+
+
+<ul class="wp-block-list">
+<li>A <strong>call option</strong> gives the right to buy at a fixed price.</li>
+
+<li>A <strong>put option</strong> gives the right to sell at a fixed price.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">The fixed price is the <strong>strike price</strong>, and the last day of the contract is the <strong>expiry</strong>. The buyer pays the seller an amount called the <strong>premium</strong>.</p>
+
+
+
+<p class="wp-block-paragraph">The two sides carry very different risk:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>The buyer</strong> can lose the whole premium, but not more than that.</li>
+
+<li><strong>The seller</strong>, also called the writer, receives the premium and takes on the obligation. The loss can be many times larger than the premium. For someone who sells a call without holding the underlying, it is theoretically unlimited.</li>
+</ul>
+
+
+
+<h2 class="wp-block-heading">What decides an option&#039;s price?</h2>
+
+
+
+<p class="wp-block-paragraph">Beginners are often surprised when the market moves in their direction and the option still loses value. Several things affect a premium at the same time:</p>
+
+
+
+<ol class="wp-block-list">
+<li><strong>The price of the underlying</strong> compared with the strike.</li>
+
+<li><strong>Time to expiry.</strong> An option loses time value as expiry approaches, and the loss usually speeds up near the end.</li>
+
+<li><strong>Volatility.</strong> When the market expects larger moves, premiums rise. When that expectation fades, premiums fall, even if price has not moved.</li>
+
+<li><strong>Interest rates and dividends</strong>, which usually have a smaller effect.</li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">Being right about direction is not enough. A buyer also needs the move to be large enough and to come soon enough.</p>
+
+
+
+<h2 class="wp-block-heading">Why do these contracts exist?</h2>
+
+
+
+<p class="wp-block-paragraph"><strong>Hedging.</strong> An investor holding shares can use an index put to reduce the effect of a fall, much as one pays for insurance.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Arbitrage.</strong> Professional firms trade small price differences between the cash and derivatives markets, which helps keep prices in line.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Speculation.</strong> Some participants take a view on direction or volatility and accept the risk of being wrong.</p>
+
+
+
+<p class="wp-block-paragraph">Problems begin when someone speculates while believing they have found a low-cost way to invest.</p>
+
+
+
+<h2 class="wp-block-heading">What the data says</h2>
+
+
+
+<p class="wp-block-paragraph">SEBI has studied the results of individual traders in this segment. Its study released in September 2024 found that about 93% of individual traders in equity F&amp;O made losses over the three financial years from FY22 to FY24, after including transaction costs.</p>
+
+
+
+<p class="wp-block-paragraph">Read that number slowly. It does not say that nobody can use derivatives sensibly. It says that most individuals who take part lose money, and any honest education should begin there.</p>
+
+
+
+<h2 class="wp-block-heading">Common mistakes</h2>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Buying very cheap options near expiry.</strong> They are cheap because the chance of them having value is small.</li>
+
+<li><strong>Selling options for &quot;regular income&quot;.</strong> Many small gains can be erased by one large move.</li>
+
+<li><strong>Ignoring costs.</strong> Frequent trading adds brokerage, taxes and slippage.</li>
+
+<li><strong>Averaging a losing position.</strong> Adding to a leveraged loss increases risk when you are already wrong.</li>
+
+<li><strong>Not knowing the settlement rules.</strong> Stock derivatives in India are physically settled. Holding certain positions to expiry can create an obligation to deliver or take delivery of shares.</li>
+</ul>
+
+
+
+<h2 class="wp-block-heading">Questions to answer first</h2>
+
+
+
+<p class="wp-block-paragraph">Before anyone trades an F&amp;O contract, they should be able to answer:</p>
+
+
+
+<ol class="wp-block-list">
+<li>What is the most I can lose on this position, in rupees?</li>
+
+<li>What happens if I hold it until expiry?</li>
+
+<li>How will time and volatility affect it?</li>
+
+<li>Can I meet a margin call tomorrow morning?</li>
+
+<li>Would I be comfortable with this loss if it happened today?</li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">If any answer is unclear, the right step is more study.</p>
+
+
+
+<h2 class="wp-block-heading">A sensible order of learning</h2>
+
+
+
+<p class="wp-block-paragraph">Start with how the cash market works. Learn to read price and market structure. Practise risk management until position sizing is a habit. Only then study derivatives, beginning with theory and worked examples and without real money.</p>
+
+
+
+<p class="wp-block-paragraph">In our <a href="../../../../indian-stock-market-course/">Indian Stock Market Course</a>, Futures &amp; Options Fundamentals come after market structure and technical analysis for this reason, and the risks are taught alongside the mechanics.</p>
+
+
+<p class="art-note">This article is for educational purposes only and is not investment advice. Trading carries risk.</p></div>
+	</div>
+</article>
+	<section class="section"><div class="shell"><div class="head "><h2 class="title">Keep reading</h2></div><div class="posts"><article class="post">
+	<a href="../../../../2026/12/31/what-is-market-structure/">
+		<div class="post-a"><svg class="sk" viewBox="0 0 640 360" aria-hidden="true"><path class="b" d="M44 286C59 268 73 248 86 229C99 215 116 203 130 190C140 196 151 203 160 209C169 219 180 229 190 238C208 218 225 197 241 176C258 161 275 144 290 128C301 135 311 144 322 150C331 161 341 172 350 182C367 161 387 140 407 122C424 107 441 89 458 74C466 79 474 86 482 91C491 101 503 111 512 120C526 105 541 91 555 78C570 67 586 55 600 44"/><path class="k t" d="M130 189L143 190M153 189L169 190M181 190L198 188M210 189L222 189M234 188L248 188"/><path class="k t" d="M289 128L303 128M314 127L331 127M342 127L359 127M370 128L388 126M401 126L418 126"/><text x="100" y="168" class="k" style="font-size:32px">HH</text><text x="180" y="280" class="k" style="font-size:32px">HL</text><text x="262" y="104" class="k" style="font-size:32px">HH</text><text x="342" y="224" class="k" style="font-size:32px">HL</text><text x="430" y="52" class="k" style="font-size:32px">HH</text></svg></div>
+		<div class="post-t">
+			<h3>What Is Market Structure? A Beginner&#8217;s Guide</h3>
+			<p>Market structure is the sequence of highs and lows that price leaves behind. Learn to read it before you add a single indicator.</p>
+			<p class="meta"><b>Technical Analysis</b><time datetime="2026-12-31T10:49:11+05:30">December 31, 2026</time></p>
+		</div>
+	</a>
+</article>
+<article class="post">
+	<a href="../../../../2026/12/31/retail-vs-institutional-trading/">
+		<div class="post-a"><svg class="sk" viewBox="0 0 640 360" aria-hidden="true"><path class="k" d="M36 110C49 146 69 181 84 214C100 179 113 140 124 104C141 148 156 195 172 238C188 201 203 160 214 122C227 166 243 212 260 254C270 219 285 183 296 150"/><path class="k t" d="M29 236L44 235M57 236L74 237M85 235L99 235M112 236L128 235M140 235L152 235M164 236L177 236M187 235L201 234M213 235L231 234M241 234L259 235M270 234L287 234"/><path class="k t" d="M320 40C319 134 319 234 322 326"/><path class="b h" d="M346 260C357 247 370 235 380 222C390 214 399 204 408 196C413 199 418 202 423 205C430 211 436 217 442 222C456 206 468 187 480 171C493 159 505 145 516 132C522 135 528 138 533 141C539 147 546 153 552 158C562 141 571 122 582 106C589 93 598 79 606 66"/><text x="38" y="62" class="k" style="font-size:38px">retail</text><text x="350" y="62" class="b" style="font-size:38px">institutional</text></svg></div>
+		<div class="post-t">
+			<h3>Retail vs Institutional Trading: What Is the Real Difference?</h3>
+			<p>The gap between retail and institutional participants is not a secret indicator. It is size, process and the way risk is handled.</p>
+			<p class="meta"><b>Smart Money Concepts (SMC) &amp; ICT</b><time datetime="2026-12-31T09:49:11+05:30">December 31, 2026</time></p>
+		</div>
+	</a>
+</article>
+<article class="post">
+	<a href="../../../../2026/12/31/how-the-indian-stock-market-works/">
+		<div class="post-a"><svg class="sk" viewBox="0 0 640 360" aria-hidden="true"><path class="k" d="M40 130C88 127 138 130 184 131C186 161 185 192 185 220C137 222 86 221 39 221C41 190 40 157 39 127"/><path class="k" d="M247 128C296 130 347 129 394 128C393 159 391 191 392 221C345 219 295 219 249 221C251 189 247 156 248 125"/><path class="k" d="M456 132C504 128 554 131 600 129C598 160 599 193 600 224C552 222 502 224 456 224C458 192 455 158 456 127"/><text x="112" y="186" class="k" style="font-size:38px" text-anchor="middle">you</text><text x="320" y="186" class="k" style="font-size:38px" text-anchor="middle">broker</text><text x="528" y="186" class="k" style="font-size:38px" text-anchor="middle">exchange</text><path class="b" d="M190 160C206 159 224 159 240 158"/><path class="b" d="M228 166L240 158L227 151"/><path class="b" d="M398 160C415 161 432 160 448 158"/><path class="b" d="M436 166L448 158L435 151"/><path class="k t" d="M448 196C431 196 414 197 398 198"/><path class="k t" d="M410 190L398 198L411 205"/><path class="k t" d="M240 196C223 196 206 197 190 198"/><path class="k t" d="M202 190L190 198L203 205"/><text x="320" y="290" class="b" text-anchor="middle">an order goes out, a trade comes back</text></svg></div>
+		<div class="post-t">
+			<h3>How the Indian Stock Market Works: Exchanges, Brokers and Participants</h3>
+			<p>From the moment you press buy to the moment shares reach your demat account, here is who does what in the Indian stock market.</p>
+			<p class="meta"><b>Financial Market Basics</b><time datetime="2026-12-31T08:49:11+05:30">December 31, 2026</time></p>
+		</div>
+	</a>
+</article>
+</div></div></section>
+	<section class="final on-photo">
+	<img class="final-p" src="../../../../../theme/assets/media/last-row.jpg" alt="" loading="lazy">	<div class="shell">
+				<h2 class="title" data-split>Join from your screen, or take a seat in our classroom.</h2>
+		<p class="lede">THINK INSTITUTIONAL. TRADE WITH DISCIPLINE.</p>		<div class="btns" data-rise><svg class="stroke s-arrow" viewBox="0 0 160 120" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M8 14C30 70 78 98 146 92M116 68L148 92L118 114"/></svg><a class="btn btn-accent" href="../../../../contact-us/#demo"><span>Book a free demo</span></a></div>
+			</div>
+</section>
+</main>
+<footer class="ftr">
+	<div class="shell">
+				<div class="ftr-grid">
+			<div class="ftr-brand">
+				<a class="logo" href="../../../../" aria-label="Trading Arcade home"><svg class="mark" viewBox="20 90 398 216" aria-hidden="true"><g class="mark-t"><path d="M22 94H247L222 137H46Z"/><path d="M103 163H149V302L103 236Z"/></g><path class="mark-a" d="M154 304 285 92 370 229H317L285 176 208 304Z"/><path class="mark-a" d="M289 262H390L416 304H316Z"/></svg><span class="logo-t"><b>Trading</b> <span>Arcade</span></span></a>
+				<p>Trading Arcade is an Institutional Trading Education Academy teaching institutional concepts, market structure and disciplined market analysis.</p>
+											</div>
+			<div><h2>Quick links</h2><ul>
+				<li><a href="../../../../">Home</a></li><li><a href="../../../../about-us/">About Us</a></li><li><a href="../../../../our-mentors/">Our Mentors</a></li><li><a href="../../../../student-reviews/">Student Reviews</a></li><li><a href="../../../../knowledge-hub/">Blog</a></li><li><a href="../../../../market-news/">Market News</a></li><li><a href="../../../../contact-us/">Contact Us</a></li>			</ul></div>
+			<div><h2>Academy</h2><ul>
+				<li><a href="../../../../indian-stock-market-course/">Indian Stock Market Course</a></li><li><a href="../../../../forex-trading-course/">Forex Trading Course</a></li><li><a href="../../../../combined-trading-course/">Combined Trading Course</a></li>				<li><a href="../../../../#classroom">Classroom Batches</a></li>
+				<li><a href="../../../../#workshop">Workshop</a></li>
+			</ul></div>
+			<div class="ftr-br"><h2>Branches</h2>
+								<p><b>Vesu</b>Surat, Gujarat 				</p>
+								<p><b>Adajan</b>Surat, Gujarat 				</p>
+								<p><b>Katargam</b>Surat, Gujarat 				</p>
+											</div>
+		</div>
+				<div class="ftr-disc"><p><b>Disclaimer.</b> Trading Arcade is an educational institute only. We are not a SEBI-registered Investment Adviser or Research Analyst. All content is for educational purposes only and is not investment advice. Trading in financial markets carries risk.</p></div>
+		<div class="ftr-end">
+			<span>&copy; 2026 Trading Arcade. All rights reserved.</span>
+			<ul>
+				<li><a href="../../../../privacy-policy/">Privacy Policy</a></li><li><a href="../../../../terms-and-conditions/">Terms &amp; Conditions</a></li><li><a href="../../../../disclaimer/">Disclaimer</a></li>			</ul>
+		</div>
+	</div>
+	<div class="giant" aria-hidden="true"><span>TRADING ARCADE</span></div></footer>
+
+
+<div class="offer" id="offer" inert><div class="shell"><p>Experience the first 3 classes. <span class="hl">Free.</span></p><a class="btn btn-accent btn-sm" href="../../../../contact-us/#demo"><span>Book a free demo</span></a><button type="button" class="x" aria-label="Close this offer"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
+
+<dialog class="vid" id="vid" aria-label="Video"><button type="button" class="x" aria-label="Close video"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="vid-in"></div></dialog>
+
+<script id="ta-lenis-js" src="../../../../../theme/assets/js/lenis.min.js?ver=1.3"></script>
+<script id="ta-main-js-extra">
+var TA = {"rest":"preview","wa":"","smooth":"1","cine":"","cine3d":"1","tick":[{"proName":"FX_IDC:USDINR","title":"USD/INR"},{"proName":"BSE:SENSEX","title":"SENSEX"},{"proName":"OANDA:XAUUSD","title":"GOLD"},{"proName":"TVC:USOIL","title":"CRUDE OIL"},{"proName":"FX:EURUSD","title":"EUR/USD"},{"proName":"FX:GBPUSD","title":"GBP/USD"},{"proName":"FX:USDJPY","title":"USD/JPY"},{"proName":"FX_IDC:EURINR","title":"EUR/INR"},{"proName":"FX_IDC:GBPINR","title":"GBP/INR"},{"proName":"BITSTAMP:BTCUSD","title":"BTC/USD"}]};
+//# sourceURL=ta-main-js-extra
+</script>
+<script id="ta-main-js" src="../../../../../theme/assets/js/main.js?ver=1.5.0.1798694373"></script>
+
+
+<details class="pv"><summary>Whiteboard, Dark <b>Change</b></summary><div><a href="../../../../../classic-white/2026/12/31/understanding-futures-and-options/">Classic, White</a><a href="../../../../../classic-dark/2026/12/31/understanding-futures-and-options/">Classic, Dark</a><a href="../../../../../board-white/2026/12/31/understanding-futures-and-options/">Whiteboard, White</a><a href="../../../../../board-dark/2026/12/31/understanding-futures-and-options/" aria-current="page">Whiteboard, Dark</a><a href="../../../../../v2-cinematic/2026/12/31/understanding-futures-and-options/">Classic 3D, White</a><a href="../../../../../classic-3d-dark/2026/12/31/understanding-futures-and-options/">Classic 3D, Dark</a><a href="../../../../../">All websites</a></div></details><script src="../../../../../theme/preview.js"></script></body>
+</html>

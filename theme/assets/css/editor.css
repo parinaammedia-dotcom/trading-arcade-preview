@@ -1,3 +1,5 @@
-body{background:#ffffff;color:#3a4753;font:500 17px/1.8 Manrope,system-ui,sans-serif}
-h1,h2,h3{color:#07090d;font-weight:800;letter-spacing:-.03em;line-height:1.2}
-a{color:#0873b0}
+body{background:#fff;color:#2d323b;font:440 18px/1.7 "Hanken Grotesk",system-ui,sans-serif}
+h1,h2,h3{color:#000;font-family:"Mona Sans",system-ui,sans-serif;font-weight:780;letter-spacing:-.03em;line-height:1.12}
+a{color:#1d46c9}
+@font-face{font-family:"Mona Sans";src:url(../fonts/mona-sans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%}
+@font-face{font-family:"Hanken Grotesk";src:url(../fonts/hanken-grotesk.woff2) format("woff2");font-weight:100 900}
